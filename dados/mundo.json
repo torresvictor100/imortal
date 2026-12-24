@@ -1,7 +1,7 @@
 {
  "versao": 3,
  "ano": 2040,
- "titulo": "Margem Esquerda",
+ "titulo": "Imortal",
  "premissa": "Enquanto o Brasil entrava no bloco da China e da Rússia e mandava tropas para a Ucrânia, um deputado pernambucano transformou a raiva de Recife numa terceira via, paga pelo Ocidente. Em 2035, já governador, declarou a independência. Com drones ensinados pela Ucrânia e uma guerra paga pelo Porto Digital, Pernambuco venceu: acabou com a seca, encheu-se de ferrovias e ganhou o Ceará pelo caminho. O armistício de 17 de novembro de 2040 parou os tiros, mas a paz não foi assinada. A história começa 36 dias depois.",
  "nacao": {
   "nome": "República de Pernambuco",
@@ -7429,8 +7429,8 @@
   }
  ],
  "colecao": {
-  "titulo": "Margem Esquerda",
-  "subtitulo": "Livro I · Imortal",
+  "titulo": "Imortal",
+  "subtitulo": "Livro I",
   "nota": "Começa e acaba na ponte entre Petrolina e Juazeiro, no dia em que Pernambuco assina o armistício. Entre uma assinatura e a outra, o presidente Domingos Lins conta como foi: de deputado estadual em 2026 até a guerra."
  },
  "livros": [
@@ -7439,7 +7439,7 @@
    "ordem": 1,
    "tipo": "romance",
    "titulo": "Imortal",
-   "subtitulo": "Margem Esquerda · Livro I",
+   "subtitulo": "Livro I",
    "anos": "2026–2040",
    "resumo": "Em 17 de novembro de 2040, no meio da Ponte Presidente Dutra, o presidente de Pernambuco assina o Armistício de Juazeiro. Enquanto a caneta encosta no papel, ele conta como chegou ali, desde a noite de 2026 em que foi eleito deputado estadual em Garanhuns."
   }
