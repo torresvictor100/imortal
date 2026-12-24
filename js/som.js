@@ -7,7 +7,7 @@ const PADRAO = { ligado: false, vol: .7, efeitos: true, musica: true, ambiente: 
 let cfg = { ...PADRAO, ...(JSON.parse(localStorage.getItem(CHAVE) || '{}')) };
 const gravar = () => localStorage.setItem(CHAVE, JSON.stringify(cfg));
 
-let ctx = null, mestre, busFx, busMus, busAmb, busEco, ruido, distorcao, eraAtual = 'paz';
+let quente = false, ctx = null, mestre, busFx, busMus, busAmb, busEco, ruido, distorcao, eraAtual = 'paz';
 const ME = 60; // dó central (MIDI)
 const hz = m => 440 * Math.pow(2, (m - 69) / 12);
 const r = (a, b) => a + Math.random() * (b - a);
@@ -256,6 +256,10 @@ function ambiente(ligado) {
       if (Math.random() < .4) rajada(t + r(0, 1.2), { n: Math.round(r(3, 8)), longe: r(.6, .9), bus: busAmb });
       if (Math.random() < .5) tiro(t + r(0, 1), { longe: .5, bus: busAmb, p: r(-.8, .8) });
       if (Math.random() < .04) sirene(t, 8);
+      if (quente) { // um combate grande acontecendo agora: perto e sem parar
+        for (let i = 0; i < 2; i++) explosao(t + r(0, 1.2), { forca: r(.7, 1.1), longe: r(.1, .4), bus: busAmb });
+        for (let i = 0; i < 3; i++) rajada(t + r(0, 1.2), { n: Math.round(r(8, 20)), longe: r(.05, .35), bus: busAmb });
+      }
     };
     tique(); ambTimer = setInterval(tique, 1300);
   } else if (!ligado && ambTimer) { clearInterval(ambTimer); ambTimer = 0; }
@@ -340,7 +344,7 @@ export function ligarPainel(raiz) {
 export const som = {
   evento,
   // chamado a cada quadro: era = 'paz' | 'guerra' | 'arm'
-  era(era, tocando) { eraAtual = era; if (ctx && cfg.ligado) ambiente(cfg.ambiente && tocando && era === 'guerra'); },
+  era(era, tocando, q = false) { eraAtual = era; quente = q; if (ctx && cfg.ligado) ambiente(cfg.ambiente && tocando && era === 'guerra'); },
   parar() { ambiente(false); musica.parar(); if (ctx) ctx.suspend(); },
   retomar() { if (ctx && cfg.ligado) { ctx.resume(); aplicarCfg(); } },
 };

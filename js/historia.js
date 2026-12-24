@@ -128,6 +128,8 @@ function construirMapa(box, { mini = false, aoClicarPino = null } = {}) {
     <g id="m-solar"></g>
     <g id="m-cicatriz"></g>
     <g id="m-ocup"></g>
+    <g id="m-vitimas"></g>
+    <g id="m-combate" pointer-events="none"></g>
     <g id="m-alcance" display="none"></g>
     <g id="m-minas">${(cr.minas || []).map(mi => { const [x, y] = P(mi.lon, mi.lat), cor = COR_MINA[mi.tipo] || '#cbd5e1', l = mini ? 3.6 : 3;
       return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" class="mina"><title>${esc(mi.nome)} · ${esc(mi.cidade)}\n${esc(mi.minerio)}${mi.nota ? '\n' + esc(mi.nota) : ''}</title>
@@ -214,10 +216,21 @@ function construirMapa(box, { mini = false, aoClicarPino = null } = {}) {
   const gOc = $('#m-ocup');
   const ocup = (cr.ocupacoes || []).map(o => { const [x, y] = P(o.lon, o.lat), r = o.raio * mp.proj.s;
     const g = el$('g', { display: 'none' }, gOc);
-    const c = el$('circle', { cx: x, cy: y, r, fill: '#22c55e22', stroke: '#22c55e', 'stroke-width': '1.2' }, g);
+    const rp = o.lado === 'rep', cor = rp ? '#f5c542' : '#22c55e';
+    const c = el$('circle', { cx: x, cy: y, r, fill: cor + '22', stroke: cor, 'stroke-width': '1.2' }, g);
     const f = el$('circle', { cx: x, cy: y, r, fill: 'none', stroke: '#f87171', 'stroke-width': '1.6', 'stroke-dasharray': '6 3' }, g);
-    const t = el$('text', { x, y: y + r + 10, class: 'rot-mapa', 'text-anchor': 'middle', style: 'font-size:8.5px;fill:#86efac' }, g); t.textContent = o.rotulo ?? 'ocupada pelo Brasil';
+    const t = el$('text', { x, y: y + r + 10, class: 'rot-mapa', 'text-anchor': 'middle', style: `font-size:8.5px;fill:${rp ? '#fde68a' : '#86efac'}` }, g); t.textContent = o.rotulo ?? 'ocupada pelo Brasil';
     return { g, c, f, t, y, r, a: dia(o.de), b: dia(o.ate) }; });
+  // onde a guerra matou mais: o círculo cresce enquanto dura o combate e fica depois, mais apagado
+  const gVit = $('#m-vitimas'), milhar = n => n.toLocaleString('pt-BR');
+  const vitimas = (cr.vitimas || []).map(v => { const [x, y] = P(v.lon, v.lat), tot = v.militares + v.civis, R = Math.sqrt(tot) * .34;
+    const g = el$('g', { display: 'none', class: 'vitima' }, gVit);
+    const tt = el$('title', {}, g); tt.textContent = `${v.nome}\n${milhar(tot)} mortos: ${milhar(v.militares)} militares, ${milhar(v.civis)} civis\n${fmtIso(v.de)} a ${fmtIso(v.ate)}`;
+    const c = el$('circle', { cx: x, cy: y, r: 1, fill: '#7f1d1d88', stroke: '#ef4444', 'stroke-width': '1' }, g);
+    const cruz = el$('path', { d: `M${x} ${y - 3.2}V${y + 3.2}M${x - 2.2} ${y - 1.2}H${x + 2.2}`, stroke: '#fecaca', 'stroke-width': '1.1' }, g);
+    const t = el$('text', { x, y, class: 'rot-mapa', 'text-anchor': 'middle', style: 'font-size:8.5px;fill:#fecaca' }, g);
+    return { g, c, t, x, y, R, tot, v, a: dia(v.de), b: Math.max(dia(v.ate), dia(v.de) + 1) }; });
+  const mortosAte = t => vitimas.reduce((s, o) => s + (t < o.a ? 0 : o.tot * Math.min(1, (t - o.a + 1) / (o.b - o.a + 1))), 0);
   const sob = (() => { const [x, y] = P(-40.83, -9.43); const g = el$('g', { transform: `translate(${x} ${y})`, display: 'none' }, $('#m-marcos'));
     el$('rect', { x: -4, y: -9, width: 8, height: 5.5, fill: '#1d4ed8', stroke: '#fff', 'stroke-width': '.6' }, g);
     el$('line', { x1: -4, y1: -9, x2: -4, y2: 2, stroke: '#fff', 'stroke-width': '.8' }, g);
@@ -259,7 +272,27 @@ function construirMapa(box, { mini = false, aoClicarPino = null } = {}) {
   const zoomA = dia('2040-01-10'), zoomB = dia('2040-02-20');
   // câmera: o quadro de base (o Nordeste, ou até Brasília em 2040) e um quadro de perto que a linha do tempo manda mirar
   const BASE = { ...VB0 }, cam = { ...VB0, k: 0, alvo: null, kAlvo: 0 };
-  let frenteMarcha = null;
+  let frenteMarcha = null, frLen = 0, tAgora = 0, ultClarao = 0;
+  const gCom = () => $('#m-combate'), claroes = [];
+  function clarao(x, y, agora, forte) {
+    const e = ultEsc, g = el$('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${e.toFixed(3)})` }, gCom());
+    const c = el$('circle', { r: 1, fill: 'url(#g-expl)' }, g);
+    claroes.push({ g, c, ini: agora, dur: 380 + Math.random() * 420, max: (forte ? 4.5 : 2.6) + Math.random() * 2.5 });
+  }
+  // chamado a cada quadro: clarões ao longo da linha de frente (ou da Marcha) e nos lugares em que se está morrendo agora
+  function combate(agora, tocando) {
+    for (let i = claroes.length - 1; i >= 0; i--) { const k = (agora - claroes[i].ini) / claroes[i].dur;
+      if (k >= 1) { claroes[i].g.remove(); claroes.splice(i, 1); continue; }
+      claroes[i].c.setAttribute('r', (claroes[i].max * Math.sin(Math.PI * Math.min(1, k * 1.4) / 2)).toFixed(2)); claroes[i].c.setAttribute('opacity', (1 - k).toFixed(2)); }
+    const t = tAgora; if (mini || t < ind || t >= arm || claroes.length > 90) return;
+    const dt = Math.min(200, agora - (ultClarao || agora)); ultClarao = agora;
+    const taxa = (tocando ? 1 : .35) * dt / 1000;
+    const fr = $('#m-fr');
+    if (frenteMarcha) { for (let n = 0; n < 9 * taxa + Math.random(); n++) if (Math.random() < 9 * taxa) clarao(frenteMarcha[0] + (Math.random() - .5) * 60 * ultEsc, frenteMarcha[1] + (Math.random() - .5) * 60 * ultEsc, agora); }
+    else if (frLen && Math.random() < 7 * taxa) { const p = fr.getPointAtLength(Math.random() * frLen); clarao(p.x + (Math.random() - .5) * 5, p.y + (Math.random() - .5) * 5, agora); }
+    for (const o of vitimas) if (t >= o.a && t <= o.b && Math.random() < 10 * taxa) { const a = Math.random() * 6.283, d = Math.random() * Math.max(6, o.R * .8);
+      clarao(o.x + Math.cos(a) * d, o.y + Math.sin(a) * d, agora, true); }
+  }
   // de perto, nomes, ícones e traços mantêm o tamanho na tela (senão o zoom os deixa enormes)
   let escalaveis = null, ultEsc = 1;
   function coletar() {
@@ -352,7 +385,8 @@ function construirMapa(box, { mini = false, aoClicarPino = null } = {}) {
     const emGuerra = t >= ind && t < arm, marchando = ma && t >= etapas[0][0] && t < entrada.SF;
     const fr = !emGuerra ? '' : t >= entrada.SF ? 'fronteira_2040' : t >= ce ? (marchando ? 'fronteira_2038' : 'fronteira_2038+sf') : 'fronteira_2035';
     if (fr !== ultFr) { ultFr = fr; const dd = fr === 'fronteira_2038+sf' ? (mp.fronteira_2038 || '') + (mp.fronteira_sf || '') : fr ? mp[fr] || '' : '';
-      $('#m-fr').setAttribute('d', dd); $('#m-fr-glow').setAttribute('d', dd); }
+      $('#m-fr').setAttribute('d', dd); $('#m-fr-glow').setAttribute('d', dd); frLen = dd ? $('#m-fr').getTotalLength() : 0; }
+    tAgora = t;
     const rf = $('#m-rot-frente');
     if (emGuerra && !marchando) { const [lx, ly] = P(-39.4, -9.05); rf.setAttribute('x', lx); rf.setAttribute('y', ly); rf.setAttribute('opacity', mini ? 0 : .9); } else rf.setAttribute('opacity', 0);
     // a Marcha: metade da província atrás da linha fica pernambucana; a linha anda
@@ -384,6 +418,12 @@ function construirMapa(box, { mini = false, aoClicarPino = null } = {}) {
     for (const c of cicatrizes) { const v = t >= c.d; if (v !== c.v) { c.v = v; c.g.setAttribute('display', v ? '' : 'none'); } c.g.setAttribute('opacity', v ? Math.max(.35, 1 - (t - c.d) / 900).toFixed(2) : 0); }
     for (const o of ocup) { const v = t >= o.a && t < o.b; o.g.setAttribute('display', v ? '' : 'none');
       if (v) { const k = Math.min(1, (t - o.a) / 25) * Math.min(1, (o.b - t) / 35), r = Math.max(1, o.r * k); o.c.setAttribute('r', r); o.f.setAttribute('r', r); o.t.setAttribute('y', o.y + r + 10); } }
+    for (const o of vitimas) { const v = !mini && t >= o.a; if (v !== o.vis) { o.vis = v; o.g.setAttribute('display', v ? '' : 'none'); }
+      if (!v) continue;
+      const k = Math.min(1, (t - o.a + 1) / (o.b - o.a + 1)), r = Math.max(3, o.R * Math.sqrt(k)), ativo = t <= o.b + 40, n = Math.round(o.tot * k / 10) * 10;
+      o.c.setAttribute('r', r.toFixed(1)); o.g.setAttribute('opacity', ativo ? 1 : .55);
+      o.t.setAttribute('y', (o.y - r - 4).toFixed(1)); o.t.textContent = ativo ? `${o.v.nome.split(' (')[0]} · ${milhar(n)} mortos` : '';
+    }
     sob.g.setAttribute('display', t >= sob.d ? '' : 'none');
     $('#m-linha').setAttribute('opacity', t >= arm ? .95 : 0);
     $('#m-rot-linha').setAttribute('opacity', t >= arm ? .9 : 0);
@@ -394,7 +434,7 @@ function construirMapa(box, { mini = false, aoClicarPino = null } = {}) {
     }
     enquadrar();
   }
-  return { svg, P, VB, aplicar, mirar, mirarCaixa, soltar, passoCamera, quadroFx, marcha: () => frenteMarcha, zoom: () => cam.kAlvo,
+  return { svg, P, VB, aplicar, mirar, mirarCaixa, soltar, passoCamera, quadroFx, combate, mortosAte, quente: t => vitimas.some(o => t >= o.a && t <= o.b), marcha: () => frenteMarcha, zoom: () => cam.kAlvo,
     escFx: () => Math.min(1, quadroFx().w / BASE.w) };
 }
 
@@ -556,6 +596,7 @@ function palco(el, capInicial) {
         <span><i style="background:#38bdf8;border-radius:50%;width:7px;height:7px"></i>poços</span>
         <span><i style="border:1px dashed #ef4444;border-radius:50%"></i>bombas e batalhas</span>
         <span><i style="background:#f87171;height:3px;box-shadow:0 0 6px #ef4444"></i>linha de frente</span>
+        <span><i style="background:#7f1d1d;border:1px solid #ef4444;border-radius:50%;width:8px;height:8px"></i>mortos (tamanho = quantos)</span>
         <span><i style="background:#cbd5e1;height:1px"></i>rodovias</span>
         <span><i style="background:#facc15;width:7px;height:7px"></i>usinas solares</span>
         <span><i style="background:#a3e635;width:9px;height:6px"></i>baterias</span>
@@ -698,7 +739,8 @@ function palco(el, capInicial) {
   // ---- linha do tempo
   function desenharTempo() {
     $('#lt-data').textContent = fmtDia(t).toUpperCase();
-    $('#lt-era').textContent = era(t);
+    const mt = t >= ind ? Math.round(mapa.mortosAte(t) / 10) * 10 : 0;
+    $('#lt-era').textContent = era(t) + (mt ? ` · ✝ ${mt.toLocaleString('pt-BR')} mortos` : '');
     $('#lt-era').className = 'lt-era ' + (t >= arm ? 'arm' : t >= ind ? 'guerra' : '');
     $('#lt-cabeca').style.left = pos(t); $('#lt-feito').style.width = pos(t);
     if (document.activeElement !== $('#lt-range')) $('#lt-range').value = Math.round(t);
@@ -747,9 +789,9 @@ function palco(el, capInicial) {
       if (mf) mapa.mirarCaixa(mf[0], mf[1], mf[0], mf[1], .42); else mapa.soltar();
     } else if (!camAte && tocando && mapa.marcha()) { const mf = mapa.marcha(); mapa.mirarCaixa(mf[0], mf[1], mf[0], mf[1], .42); }
     else if (!camAte && !mapa.marcha() && mapa.zoom()) mapa.soltar();
-    som.era(t >= arm ? 'arm' : t >= ind ? 'guerra' : 'paz', tocando);
+    som.era(t >= arm ? 'arm' : t >= ind ? 'guerra' : 'paz', tocando, mapa.quente(t));
     mapa.passoCamera(dt);
-    fx.quadro(agora);
+    fx.quadro(agora); mapa.combate(agora, tocando);
     raf = requestAnimationFrame(quadro);
   }
 

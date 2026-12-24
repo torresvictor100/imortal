@@ -2488,6 +2488,40 @@
     }
    },
    {
+    "data": "2036-07-20",
+    "titulo": "Os Gripen de Parnamirim",
+    "texto": "Da Base Aérea de Natal, que Brasília ainda tem, os Gripen bombardeiam as fábricas de drones de Campina Grande e o porto de Cabedelo. O Rio Grande do Norte, ainda brasileiro, vira a pista de onde o Brasil ataca a República pelas costas.",
+    "tipo": "guerra",
+    "lon": -35.88,
+    "lat": -7.23,
+    "efeito": {
+     "tipo": "foguetes",
+     "de": [
+      -35.25,
+      -5.91
+     ],
+     "para": [
+      [
+       -35.88,
+       -7.23
+      ],
+      [
+       -34.83,
+       -6.98
+      ],
+      [
+       -34.86,
+       -7.12
+      ],
+      [
+       -35.92,
+       -7.2
+      ]
+     ],
+     "n": 9
+    }
+   },
+   {
     "data": "2036-08-11",
     "titulo": "Os cargueiros afundados",
     "texto": "Submarinos brasileiros afundam dois cargueiros com peças vindas de Roterdã. Recife decide fazer os componentes em casa.",
@@ -2571,6 +2605,36 @@
     }
    },
    {
+    "data": "2037-05-10",
+    "titulo": "Drones de Mossoró",
+    "texto": "De Mossoró e de Caicó, o Brasil lança drones contra Patos e Sousa, onde ficam as oficinas e as primeiras centrais de baterias. Toda semana, de noite.",
+    "tipo": "guerra",
+    "lon": -37.28,
+    "lat": -7.02,
+    "efeito": {
+     "tipo": "drones",
+     "de": [
+      [
+       -37.34,
+       -5.19
+      ],
+      [
+       -37.1,
+       -6.46
+      ],
+      [
+       -37.8,
+       -5.9
+      ]
+     ],
+     "para": [
+      -37.28,
+      -7.02
+     ],
+     "n": 22
+    }
+   },
+   {
     "data": "2037-09-07",
     "titulo": "A tomada de Sobradinho",
     "texto": "Engenheiros e a Guarda Sertaneja atravessam o lago de barco à noite e tomam as comportas.",
@@ -2639,6 +2703,88 @@
     }
    },
    {
+    "data": "2038-02-12",
+    "titulo": "A Operação Potiguar",
+    "texto": "Quatro meses antes do plebiscito, as tropas pernambucanas entram no Rio Grande do Norte: as pistas e os quartéis de onde saíam os Gripen e os drones não podiam esperar a votação. A 5ª Divisão sobe de Campina Grande pela BR-226, rumo a Natal.",
+    "tipo": "guerra",
+    "lon": -35.62,
+    "lat": -6.3,
+    "efeito": {
+     "tipo": "coluna",
+     "pontos": [
+      [
+       -35.88,
+       -7.23
+      ],
+      [
+       -35.8,
+       -6.75
+      ],
+      [
+       -35.62,
+       -6.3
+      ],
+      [
+       -35.4,
+       -6.05
+      ],
+      [
+       -35.25,
+       -5.91
+      ]
+     ],
+     "n": 9,
+     "batalha": true
+    }
+   },
+   {
+    "data": "2038-02-15",
+    "titulo": "Caicó e Mossoró",
+    "texto": "A segunda coluna sai de Patos pelo Seridó: Caicó cai sem luta, Mossoró resiste nove dias, rua por rua, em volta do quartel e das salinas.",
+    "tipo": "batalha",
+    "lon": -37.34,
+    "lat": -5.19,
+    "efeito": {
+     "tipo": "coluna",
+     "pontos": [
+      [
+       -37.28,
+       -7.02
+      ],
+      [
+       -37.2,
+       -6.8
+      ],
+      [
+       -37.1,
+       -6.46
+      ],
+      [
+       -37.25,
+       -5.8
+      ],
+      [
+       -37.34,
+       -5.19
+      ]
+     ],
+     "n": 8,
+     "batalha": true
+    }
+   },
+   {
+    "data": "2038-02-24",
+    "titulo": "A Batalha de Parnamirim",
+    "texto": "Dez dias de combate em volta da Base Aérea de Natal. A 7ª Brigada brasileira se rende; os Gripen que não fugiram para o Sul ficam na pista. Natal acorda com a bandeira de seis estrelas no Forte dos Reis Magos, antes de o Rio Grande do Norte votar.",
+    "tipo": "batalha",
+    "lon": -35.25,
+    "lat": -5.91,
+    "efeito": {
+     "tipo": "batalha",
+     "raio": 0.16
+    }
+   },
+   {
     "data": "2038-03-02",
     "titulo": "As Jangadas furam o bloqueio",
     "texto": "Lanchas-drone pernambucanas abrem caminho à noite para os cargueiros europeus.",
@@ -2661,7 +2807,7 @@
    {
     "data": "2038-06-24",
     "titulo": "Ceará e Rio Grande do Norte entram",
-    "texto": "Noite de São João: o plebiscito dá 58% no Ceará, e o Rio Grande do Norte vai junto. A República chega às 6 estrelas.",
+    "texto": "Noite de São João: o plebiscito dá 58% no Ceará, e o Rio Grande do Norte, com as tropas da República lá desde fevereiro, vai junto. A República chega às 6 estrelas.",
     "tipo": "politica",
     "lon": -38.54,
     "lat": -3.72,
@@ -3002,6 +3148,153 @@
     "raio": 0.32,
     "de": "2036-05-02",
     "ate": "2036-10-12"
+   },
+   {
+    "nome": "Rio Grande do Norte sob as tropas da República",
+    "lon": -36.2,
+    "lat": -5.85,
+    "raio": 0.85,
+    "de": "2038-02-12",
+    "ate": "2038-06-24",
+    "lado": "rep",
+    "rotulo": "tropas da República, antes do plebiscito"
+   }
+  ],
+  "vitimas": [
+   {
+    "nome": "Paulo Afonso",
+    "lon": -38.21,
+    "lat": -9.4,
+    "de": "2035-03-08",
+    "ate": "2035-03-10",
+    "militares": 140,
+    "civis": 40
+   },
+   {
+    "nome": "Recife e Suape (foguetes)",
+    "lon": -34.92,
+    "lat": -8.15,
+    "de": "2036-03-14",
+    "ate": "2036-03-20",
+    "militares": 60,
+    "civis": 810
+   },
+   {
+    "nome": "Penedo e Baixo São Francisco",
+    "lon": -36.45,
+    "lat": -10.15,
+    "de": "2036-04-22",
+    "ate": "2036-05-01",
+    "militares": 950,
+    "civis": 420
+   },
+   {
+    "nome": "Arapiraca",
+    "lon": -36.66,
+    "lat": -9.75,
+    "de": "2036-04-26",
+    "ate": "2036-05-04",
+    "militares": 610,
+    "civis": 300
+   },
+   {
+    "nome": "Maceió",
+    "lon": -35.74,
+    "lat": -9.65,
+    "de": "2036-05-02",
+    "ate": "2036-10-12",
+    "militares": 2300,
+    "civis": 1900
+   },
+   {
+    "nome": "Palmeira dos Índios",
+    "lon": -36.63,
+    "lat": -9.41,
+    "de": "2036-06-14",
+    "ate": "2036-07-02",
+    "militares": 2100,
+    "civis": 260
+   },
+   {
+    "nome": "Campina Grande e Cabedelo (bombardeios de Natal)",
+    "lon": -35.6,
+    "lat": -7.1,
+    "de": "2036-07-20",
+    "ate": "2038-02-12",
+    "militares": 120,
+    "civis": 680
+   },
+   {
+    "nome": "Patos e Sousa (drones de Mossoró)",
+    "lon": -37.6,
+    "lat": -6.9,
+    "de": "2037-05-10",
+    "ate": "2038-02-15",
+    "militares": 90,
+    "civis": 340
+   },
+   {
+    "nome": "Mossoró",
+    "lon": -37.34,
+    "lat": -5.19,
+    "de": "2038-02-15",
+    "ate": "2038-02-24",
+    "militares": 820,
+    "civis": 390
+   },
+   {
+    "nome": "Parnamirim e Natal",
+    "lon": -35.25,
+    "lat": -5.88,
+    "de": "2038-02-12",
+    "ate": "2038-02-24",
+    "militares": 1350,
+    "civis": 470
+   },
+   {
+    "nome": "Remanso e Pilão Arcado",
+    "lon": -42.3,
+    "lat": -9.75,
+    "de": "2040-04-18",
+    "ate": "2040-04-26",
+    "militares": 560,
+    "civis": 150
+   },
+   {
+    "nome": "Barra",
+    "lon": -43.14,
+    "lat": -11.09,
+    "de": "2040-06-22",
+    "ate": "2040-07-02",
+    "militares": 1600,
+    "civis": 330
+   },
+   {
+    "nome": "Juazeiro e Petrolina (Batalha da Ponte)",
+    "lon": -40.51,
+    "lat": -9.41,
+    "de": "2040-08-05",
+    "ate": "2040-08-26",
+    "militares": 3900,
+    "civis": 2300
+   },
+   {
+    "nome": "Barreiras",
+    "lon": -45.0,
+    "lat": -12.15,
+    "de": "2040-09-14",
+    "ate": "2040-09-24",
+    "militares": 2050,
+    "civis": 600
+   },
+   {
+    "nome": "Mimoso do Oeste",
+    "lon": -45.79,
+    "lat": -12.09,
+    "de": "2040-10-12",
+    "ate": "2040-10-18",
+    "militares": 380,
+    "civis": 90
    }
   ],
   "minas": [
@@ -4711,7 +5004,7 @@
      "lat": -5.77,
      "tipo": "naval",
      "nota": "",
-     "de": "2038-06-24",
+     "de": "2038-02-24",
      "ate": null
     },
     {
@@ -4728,8 +5021,8 @@
      "lon": -35.25,
      "lat": -5.91,
      "tipo": "aerea",
-     "nota": "Pista dividida com os EUA desde 2038.",
-     "de": "2038-06-24",
+     "nota": "Tomada na Batalha de Parnamirim, em fevereiro de 2038. Pista dividida com os EUA desde novembro.",
+     "de": "2038-02-24",
      "ate": null
     },
     {
@@ -4792,7 +5085,7 @@
      "lat": -5.19,
      "tipo": "exercito",
      "nota": "",
-     "de": "2038-06-24",
+     "de": "2038-02-24",
      "ate": null
     },
     {
@@ -4963,7 +5256,7 @@
      "lat": -6.46,
      "tipo": "exercito",
      "nota": "",
-     "de": "2038-06-24",
+     "de": "2038-02-16",
      "ate": null
     },
     {
@@ -5204,7 +5497,7 @@
       "num": "",
       "texto": ""
      },
-     "resumo": "Gripen E/F e os C-390 da Embraer. Perdeu a Base do Recife e 7 Gripens para os desertores em 2035, e a de Natal em 2038."
+     "resumo": "Gripen E/F e os C-390 da Embraer. Perdeu a Base do Recife e 7 Gripens para os desertores em 2035, e a de Natal em fevereiro de 2038, na Batalha de Parnamirim: dali bombardeava Campina Grande."
     }
    ],
    "equipamentos": [
@@ -5898,9 +6191,36 @@
      "lon": -35.21,
      "lat": -5.8,
      "tipo": "exercito",
+     "nota": "Rendeu-se em Parnamirim.",
+     "de": null,
+     "ate": "2038-02-24"
+    },
+    {
+     "nome": "Base Aérea de Natal (FAB)",
+     "lon": -35.25,
+     "lat": -5.91,
+     "tipo": "aerea",
+     "nota": "De onde os Gripen bombardeavam Campina Grande.",
+     "de": null,
+     "ate": "2038-02-24"
+    },
+    {
+     "nome": "Mossoró (drones)",
+     "lon": -37.34,
+     "lat": -5.19,
+     "tipo": "exercito",
      "nota": "",
      "de": null,
-     "ate": "2038-06-24"
+     "ate": "2038-02-24"
+    },
+    {
+     "nome": "Caicó",
+     "lon": -37.1,
+     "lat": -6.46,
+     "tipo": "exercito",
+     "nota": "",
+     "de": null,
+     "ate": "2038-02-16"
     },
     {
      "nome": "Jeremoabo (BA)",
