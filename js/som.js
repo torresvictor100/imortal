@@ -1,9 +1,9 @@
 // Sons da linha do tempo d'O Livro — tudo sintetizado no navegador (Web Audio), sem arquivos de áudio.
-// Efeitos (explosões, tiros, marcha, aviões, navios, fanfarra, corneta), música militar (marcha original) e
+// Efeitos (explosões, tiros, tropa marchando, aviões, navios, fanfarra, corneta), trilha pesada de filme de guerra e
 // ambiente de guerra ao fundo enquanto a linha do tempo toca nos anos de guerra.
 
 const CHAVE = 'livro:som';
-const PADRAO = { ligado: false, vol: .7, efeitos: true, musica: true, ambiente: true, trilha: 'auto' };
+const PADRAO = { ligado: false, vol: .7, efeitos: true, musica: true, ambiente: true };
 let cfg = { ...PADRAO, ...(JSON.parse(localStorage.getItem(CHAVE) || '{}')) };
 const gravar = () => localStorage.setItem(CHAVE, JSON.stringify(cfg));
 
@@ -171,18 +171,6 @@ function silencio(t) {
   let s = t; for (const [m, d] of n) { metal(s, m + 12, d * q * .92, { vol: .16, bus: busFx }); s += d * q; }
 }
 
-// ---------- música militar: marcha original em dó maior, 8 compassos em laço
-const MELODIA = [ // [semitom sobre dó4, tempos]
-  [7, 1], [12, .5], [12, .5], [12, 1], [16, 1],
-  [14, .75], [12, .25], [11, 1], [7, 2],
-  [9, 1], [17, .5], [17, .5], [17, 1], [21, 1],
-  [19, .75], [17, .25], [16, 1], [12, 2],
-  [16, 1], [16, .5], [17, .5], [19, 1], [16, 1],
-  [14, 1], [14, .5], [16, .5], [17, 1], [14, 1],
-  [12, .5], [16, .5], [19, 1], [21, .75], [19, .25], [17, .5], [14, .5],
-  [12, 2], [7, 1], [null, 1],
-];
-const BAIXO = [[0, 7], [7, 2], [5, 0], [0, 7], [0, 7], [7, 2], [0, 7], [0, 7]]; // fundamental e quinta por compasso
 // ---------- trilha pesada (filme de guerra): guitarra distorcida em ré, bateria grande, metais graves ("braam") e cordas tensas
 function guitarra(t, m, dur, { abafada = false, vol = .1 } = {}) {
   // power chord (fundamental, quinta, oitava), gravado duas vezes e aberto em estéreo
@@ -228,25 +216,8 @@ const RIFF = [
 const ORQ = [[62, 65, 69, 65], [60, 64, 67, 64], [62, 65, 69, 65], [58, 62, 65, 61]]; // cordas: arpejo em semicolcheias
 
 const musica = (() => {
-  let timer = 0, prox = 0, comp = 0, nota = 0, notaT = 0, compP = 0, ultima = '';
-  function qual() { return cfg.trilha === 'auto' ? (eraAtual === 'guerra' ? 'pesada' : 'marcha') : cfg.trilha; }
-  function compassoMarcha(t0) {
-    const b = 60 / 112;
-    for (let k = 0; k < 4; k++) {
-      const tk = t0 + k * b;
-      if (k === 0 || k === 2) bumbo(tk, .55); else prato(tk, .07);
-      caixa(tk, k % 2 ? .22 : .3); if (k === 3) { caixa(tk + b * .5, .16); caixa(tk + b * .75, .16); }
-    }
-    const [f1, f2] = BAIXO[comp % 8];
-    metal(t0, ME - 24 + f1, b * .8, { vol: .2, grave: true }); metal(t0 + 2 * b, ME - 24 + f2 + (f2 < f1 ? 12 : 0), b * .8, { vol: .18, grave: true });
-    let tempos = 0;
-    while (tempos < 4 - 1e-6) {
-      const [m, d] = MELODIA[nota];
-      if (m != null) { metal(t0 + notaT * b, ME + m, d * b * .9, { vol: .17 }); metal(t0 + notaT * b, ME + m - 5, d * b * .9, { vol: .07 }); }
-      notaT += d; tempos += d; nota = (nota + 1) % MELODIA.length;
-    }
-    notaT = 0; comp++; return 4 * b;
-  }
+  let timer = 0, prox = 0, compP = 0, ultima = '';
+  function qual() { return 'pesada'; }
   function compassoPesada(t0) {
     const b = 60 / 100, i = compP % 4, volta = Math.floor(compP / 4);
     if (i === 0) { prato(t0, .4); bumboGrande(t0, 1.1); if (volta % 2 === 0) braam(t0, 4 * b * 1.6); tambores(t0, .7); }
@@ -263,8 +234,8 @@ const musica = (() => {
   function agendar() {
     while (prox < ctx.currentTime + .4) {
       const q = qual();
-      if (q !== ultima) { ultima = q; compP = 0; comp = 0; nota = 0; notaT = 0; }
-      prox += q === 'pesada' ? compassoPesada(prox) : compassoMarcha(prox);
+      if (q !== ultima) { ultima = q; compP = 0; }
+      prox += compassoPesada(prox);
     }
   }
   return {
@@ -327,13 +298,12 @@ function evento(ev) {
 }
 
 // ---------- o painel de som da linha do tempo
-const ROT = { efeitos: 'Efeitos', musica: 'Música', ambiente: 'Ambiente de guerra' };
+const ROT = { efeitos: 'Efeitos', musica: 'Trilha pesada', ambiente: 'Ambiente de guerra' };
 export function painelSom() {
   return `<div class="lt-som-box"><button class="botao fantasma" id="lt-som" title="Sons do livro">${cfg.ligado ? '🔊' : '🔇'} Som</button>
     <div class="lt-som-pop" id="lt-som-pop" hidden>
       <label class="chip ${cfg.ligado ? 'ativo' : ''}" data-s="ligado">${cfg.ligado ? 'Som ligado' : 'Som desligado'}</label>
       ${Object.entries(ROT).map(([k, v]) => `<label class="chip ${cfg[k] ? 'ativo' : ''}" data-s="${k}">${v}</label>`).join('')}
-      <div class="lt-som-trilha">${[['auto', 'Automática'], ['marcha', 'Marcha'], ['pesada', 'Pesada']].map(([k, v]) => `<span class="chip ${cfg.trilha === k ? 'ativo' : ''}" data-t="${k}" title="${k === 'auto' ? 'marcha na paz, pesada na guerra' : ''}">${v}</span>`).join('')}</div>
       <div class="lt-som-vol">volume <input type="range" id="lt-som-vol" min="0" max="1" step=".05" value="${cfg.vol}"></div>
       <button class="botao fantasma" id="lt-som-teste" style="width:100%">Ouvir um teste</button>
     </div></div>`;
@@ -343,7 +313,6 @@ export function ligarPainel(raiz) {
   const redesenhar = () => {
     $('#lt-som').textContent = (cfg.ligado ? '🔊' : '🔇') + ' Som';
     pop.querySelectorAll('[data-s]').forEach(c => c.classList.toggle('ativo', !!cfg[c.dataset.s]));
-    pop.querySelectorAll('[data-t]').forEach(c => c.classList.toggle('ativo', c.dataset.t === cfg.trilha));
     pop.querySelector('[data-s="ligado"]').textContent = cfg.ligado ? 'Som ligado' : 'Som desligado';
   };
   $('#lt-som').onclick = e => {
@@ -353,7 +322,6 @@ export function ligarPainel(raiz) {
   };
   pop.onclick = e => {
     e.stopPropagation();
-    const tr = e.target.closest('[data-t]')?.dataset.t; if (tr) { cfg.trilha = tr; cfg.musica = true; gravar(); iniciar(); aplicarCfg(); redesenhar(); return; }
     const k = e.target.closest('[data-s]')?.dataset.s; if (!k) return;
     cfg[k] = !cfg[k]; gravar(); iniciar(); aplicarCfg(); redesenhar();
   };
