@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margem Esquerda · Pernambuco 2040</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='21' fill='%231d4ed8'/><rect y='21' width='32' height='11' fill='%23fff'/><rect x='14.5' y='22' width='3' height='9' fill='%23e23b3b'/><rect x='12' y='24.5' width='8' height='3' fill='%23e23b3b'/><circle cx='16' cy='13' r='3' fill='%23facc15'/></svg>">
+<link rel="stylesheet" href="css/arrecife.css">
+</head>
+<body>
+<div class="app">
+  <header class="topo">
+    <a class="marca" href="#inicio">
+      <span class="marca-bandeira" id="marca-bandeira"></span>
+      <span>MARGEM ESQUERDA <small>Pernambuco · 2040</small></span>
+    </a>
+    <nav class="abas" id="abas">
+      <a href="#inicio">Início</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#bandeira">Bandeira</a>
+      <a href="#historia">O Livro</a>
+      <a href="#personagens">Personagens</a>
+      <a href="#militar">Militares</a>
+    </nav>
+    <div class="data-topo">23 DEZ 2040 · ARMISTÍCIO, DIA 36</div>
+  </header>
+  <div class="arco"></div>
+  <main class="tela" id="tela"></main>
+</div>
+<script type="module">
+  import { bandeiraSVG } from './js/bandeira.js';
+  document.getElementById('marca-bandeira').innerHTML = bandeiraSVG(['PE', 'PB', 'RN', 'CE', 'AL', 'SF'], 34);
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
