@@ -726,7 +726,9 @@ function palco(el, capInicial) {
   function quadro(agora) {
     const dt = Math.min(.1, (agora - ult) / 1000); ult = agora;
     if (tocando) {
-      const fator = fx.ativo() ? .18 : 1;
+      // na guerra o tempo anda mais devagar (são muitas batalhas); onde os acontecimentos se amontoam, mais devagar ainda
+      const naGuerra = t >= ind && t < arm, perto = naGuerra ? EV.filter(e => e.d > t && e.d < t + 45).length : 0;
+      const fator = (fx.ativo() ? .18 : 1) * (naGuerra ? Math.max(.12, .35 / (1 + perto * .35)) : 1);
       let t2 = Math.min(TF, t + dt * BASE * vel * fator);
       let parada = null;
       const prox = NT.filter(x => x.d > t + 1e-6 && x.d <= t2).sort((a, b) => a.d - b.d)[0];
