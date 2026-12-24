@@ -315,3 +315,12 @@ table.tab tr:hover td { background: #ffffff05; }
 .cap-tela .leitor { padding-top: 40px; padding-bottom: 60px; }
 @media (max-width: 960px) { .cap-hero { grid-template-columns: 1fr; } .cap-hero-mapa { grid-column: 1; height: 340px; mask-image: none; -webkit-mask-image: none; } .cap-hero-txt { grid-row: 2; padding: 20px; } .cap-titulo-g { font-size: 38px; } }
 .leitura p.lead { font-size: 1.32em; font-style: italic; text-indent: 0; color: var(--ouro); margin: 0 0 1.1em; }
+
+/* som da linha do tempo */
+.lt-som-box { position: relative; }
+.lt-som-pop { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 30; width: 220px; display: flex; flex-direction: column; gap: 6px;
+  background: var(--superficie); border: 1px solid var(--borda, #24324a); border-radius: 10px; padding: 10px; box-shadow: 0 8px 28px #0008; }
+.lt-som-pop[hidden] { display: none; }
+.lt-som-pop .chip { cursor: pointer; text-align: center; }
+.lt-som-vol { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--tinte-2); }
+.lt-som-vol input { flex: 1; }

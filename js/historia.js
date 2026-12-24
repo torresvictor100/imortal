@@ -8,6 +8,7 @@
 import { M, G, PERS, idx, LIVROS, CAPS, esc, fmt, aviso, salvar, apagar, recarregarLivros, projetar, EDICAO } from './dados.js';
 import { retratoSVG } from './retrato.js';
 import { bandeiraSVG } from './bandeira.js';
+import { som, painelSom, ligarPainel } from './som.js';
 
 const ESTADOS = { ideia: 'ideia', roteiro: 'roteiro', rascunho: 'rascunho', revisao: 'revisão', pronto: 'pronto' };
 const palavras = t => (t || '').trim() ? t.trim().split(/\s+/).length : 0;
@@ -580,6 +581,7 @@ function palco(el, capInicial) {
         <div class="lt-era" id="lt-era"></div>
         <label class="chip ${pararCaps ? 'ativo' : ''}" id="lt-parar" style="margin-left:auto;cursor:pointer">parar nos capítulos</label>
         <button class="botao fantasma" id="lt-reiniciar" title="Voltar a 2026">⟲ 2026</button>
+        ${painelSom()}
       </div>
       <div class="lt-faixa">
         ${raizes.length ? `<div class="lt-raizes">${raizes.map(({ c }) => `<button data-cap="${c.id}" title="${esc(c.titulo)}"><b>${c.ordem}</b> ${esc(String(c.ano))}<br><span>raízes</span></button>`).join('')}</div>` : ''}
@@ -730,7 +732,7 @@ function palco(el, capInicial) {
       const prox = NT.filter(x => x.d > t + 1e-6 && x.d <= t2).sort((a, b) => a.d - b.d)[0];
       if (prox && pararCaps) { t2 = prox.d; parada = prox.c; }
       else if (prox) { sel = prox.c.id; previa(); el.querySelectorAll('.lt-cap').forEach(b => b.classList.toggle('sel', b.dataset.cap === sel)); }
-      for (const e of EV) if (e.d > t + 1e-6 && e.d <= t2 + 1e-6) { focar(e); fx.tocar(e); legenda(e, true); }
+      for (const e of EV) if (e.d > t + 1e-6 && e.d <= t2 + 1e-6) { focar(e); fx.tocar(e); som.evento(e); legenda(e, true); }
       t = t2;
       if (parada) { tocando = false; sel = parada.id; previa(); lista(); el.querySelectorAll('.lt-cap').forEach(b => b.classList.toggle('sel', b.dataset.cap === sel)); }
       if (t >= TF) tocando = false;
@@ -743,6 +745,7 @@ function palco(el, capInicial) {
       if (mf) mapa.mirarCaixa(mf[0], mf[1], mf[0], mf[1], .42); else mapa.soltar();
     } else if (!camAte && tocando && mapa.marcha()) { const mf = mapa.marcha(); mapa.mirarCaixa(mf[0], mf[1], mf[0], mf[1], .42); }
     else if (!camAte && !mapa.marcha() && mapa.zoom()) mapa.soltar();
+    som.era(t >= arm ? 'arm' : t >= ind ? 'guerra' : 'paz', tocando);
     mapa.passoCamera(dt);
     fx.quadro(agora);
     raf = requestAnimationFrame(quadro);
@@ -762,7 +765,7 @@ function palco(el, capInicial) {
   $('#lt-lista').onclick = e => {
     const c = e.target.closest('[data-cap]')?.dataset.cap; if (c) return selecionar(c, true);
     const i = e.target.closest('[data-ev]')?.dataset.ev; if (i == null) return;
-    const ev = EV[+i]; pausar(); irPara(ev.d); focar(ev); fx.tocar(ev); legenda(ev, true);
+    const ev = EV[+i]; pausar(); irPara(ev.d); focar(ev); fx.tocar(ev); som.evento(ev); legenda(ev, true);
   };
   const tecla = e => { if (e.code === 'Space' && !/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement?.tagName)) { e.preventDefault(); tocando ? pausar() : tocar(true); } };
   window.addEventListener('keydown', tecla);
@@ -774,8 +777,9 @@ function palco(el, capInicial) {
   }
   legenda(ultimoEv(), false);
   previa(); lista(); atualizar();
+  const soltarSom = ligarPainel(el); som.retomar();
   raf = requestAnimationFrame(quadro);
-  return () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', tecla); };
+  return () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', tecla); soltarSom(); som.parar(); };
 }
 
 function baixar() {
