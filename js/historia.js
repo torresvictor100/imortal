@@ -122,6 +122,9 @@ function construirMapa(box, { mini = false, aoClicarPino = null } = {}) {
       <g id="m-march-setas"></g>
       <path id="m-linha" d="${mp.fronteira_2040 || ''}" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="5 4" opacity="0"/>
     </g>
+    <g id="m-zonas" pointer-events="none">${(cr.zonas || []).map((z, i) => `<g data-zona="${i}" display="none">
+      <path d="${(mp.zonas || {})[z.zona] || ''}" fill="none" stroke="#ef4444" stroke-width="16" opacity=".3" stroke-linecap="round" stroke-linejoin="round" class="zona-brilho"/>
+      <path d="${(mp.zonas || {})[z.zona] || ''}" fill="none" stroke="#fef08a" stroke-width="3.2" stroke-dasharray="1.5 4" stroke-linecap="round"/></g>`).join('')}</g>
     <g id="m-ferro">${(M.ferrovias || []).map(f => `<g data-fv="${f.id}" opacity="0"><path d="${d(f.pontos)}" fill="none" stroke="#050b16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/>
       <path d="${d(f.pontos)}" fill="none" stroke="${COR_FERROVIA[f.tipo] || '#fb923c'}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></g>`).join('')}</g>
     <g id="m-pocos"></g>
@@ -231,6 +234,13 @@ function construirMapa(box, { mini = false, aoClicarPino = null } = {}) {
     const t = el$('text', { x, y, class: 'rot-mapa', 'text-anchor': 'middle', style: 'font-size:8.5px;fill:#fecaca' }, g);
     return { g, c, t, x, y, R, tot, v, a: dia(v.de), b: Math.max(dia(v.ate), dia(v.de) + 1) }; });
   const mortosAte = t => vitimas.reduce((s, o) => s + (t < o.a ? 0 : o.tot * Math.min(1, (t - o.a + 1) / (o.b - o.a + 1))), 0);
+  // zonas de combate: a divisa inteira pegando fogo
+  const zonas = (cr.zonas || []).map((z, i) => { const g = svg.querySelector(`[data-zona="${i}"]`), pth = g.querySelector('path:last-child');
+    let len = 0; try { len = pth.getTotalLength(); } catch { }
+    let rot = null;
+    if (len && !mini) { const [dx, dy, an, fr] = z.rot || [8, 0, 'start'], m = pth.getPointAtLength(len * (fr ?? .5));
+      rot = el$('text', { x: m.x + dx, y: m.y + dy, 'text-anchor': an, class: 'rot-mapa', style: 'font-size:9px;fill:#fde68a' }, g); rot.textContent = 'zona de combate · ' + z.nome; }
+    return { g, pth, len, brilho: g.querySelector('.zona-brilho'), a: dia(z.de), b: dia(z.ate) }; });
   const sob = (() => { const [x, y] = P(-40.83, -9.43); const g = el$('g', { transform: `translate(${x} ${y})`, display: 'none' }, $('#m-marcos'));
     el$('rect', { x: -4, y: -9, width: 8, height: 5.5, fill: '#1d4ed8', stroke: '#fff', 'stroke-width': '.6' }, g);
     el$('line', { x1: -4, y1: -9, x2: -4, y2: 2, stroke: '#fff', 'stroke-width': '.8' }, g);
@@ -290,7 +300,11 @@ function construirMapa(box, { mini = false, aoClicarPino = null } = {}) {
     const fr = $('#m-fr');
     if (frenteMarcha) { for (let n = 0; n < 9 * taxa + Math.random(); n++) if (Math.random() < 9 * taxa) clarao(frenteMarcha[0] + (Math.random() - .5) * 60 * ultEsc, frenteMarcha[1] + (Math.random() - .5) * 60 * ultEsc, agora); }
     else if (frLen && Math.random() < 7 * taxa) { const p = fr.getPointAtLength(Math.random() * frLen); clarao(p.x + (Math.random() - .5) * 5, p.y + (Math.random() - .5) * 5, agora); }
-    for (const o of vitimas) if (t >= o.a && t <= o.b && Math.random() < 10 * taxa) { const a = Math.random() * 6.283, d = Math.random() * Math.max(6, o.R * .8);
+    for (const z of zonas) if (z.v && z.len) {
+      z.brilho.setAttribute('opacity', (.3 + .15 * Math.sin(agora / 260 + z.a)).toFixed(2));
+      for (let n = 0; n < 3; n++) if (Math.random() < 6 * taxa) { const p = z.pth.getPointAtLength(Math.random() * z.len); clarao(p.x + (Math.random() - .5) * 7, p.y + (Math.random() - .5) * 7, agora, Math.random() < .3); }
+    }
+    for (const o of vitimas) if (!o.v.zona && t >= o.a && t <= o.b && Math.random() < 10 * taxa) { const a = Math.random() * 6.283, d = Math.random() * Math.max(6, o.R * .8);
       clarao(o.x + Math.cos(a) * d, o.y + Math.sin(a) * d, agora, true); }
   }
   // de perto, nomes, ícones e traços mantêm o tamanho na tela (senão o zoom os deixa enormes)
@@ -418,11 +432,12 @@ function construirMapa(box, { mini = false, aoClicarPino = null } = {}) {
     for (const c of cicatrizes) { const v = t >= c.d; if (v !== c.v) { c.v = v; c.g.setAttribute('display', v ? '' : 'none'); } c.g.setAttribute('opacity', v ? Math.max(.35, 1 - (t - c.d) / 900).toFixed(2) : 0); }
     for (const o of ocup) { const v = t >= o.a && t < o.b; o.g.setAttribute('display', v ? '' : 'none');
       if (v) { const k = Math.min(1, (t - o.a) / 25) * Math.min(1, (o.b - t) / 35), r = Math.max(1, o.r * k); o.c.setAttribute('r', r); o.f.setAttribute('r', r); o.t.setAttribute('y', o.y + r + 10); } }
+    for (const z of zonas) { const v = t >= z.a && t < z.b; if (v !== z.v) { z.v = v; z.g.setAttribute('display', v ? '' : 'none'); } }
     for (const o of vitimas) { const v = !mini && t >= o.a; if (v !== o.vis) { o.vis = v; o.g.setAttribute('display', v ? '' : 'none'); }
       if (!v) continue;
       const k = Math.min(1, (t - o.a + 1) / (o.b - o.a + 1)), r = Math.max(3, o.R * Math.sqrt(k)), ativo = t <= o.b + 40, n = Math.round(o.tot * k / 10) * 10;
       o.c.setAttribute('r', r.toFixed(1)); o.g.setAttribute('opacity', ativo ? 1 : .55);
-      o.t.setAttribute('y', (o.y - r - 4).toFixed(1)); o.t.textContent = ativo ? `${o.v.nome.split(' (')[0]} · ${milhar(n)} mortos` : '';
+      o.t.setAttribute('y', (o.y - r - 4).toFixed(1)); o.t.textContent = ativo && !o.v.zona ? `${o.v.nome.split(' (')[0]} · ${milhar(n)} mortos` : '';
     }
     sob.g.setAttribute('display', t >= sob.d ? '' : 'none');
     $('#m-linha').setAttribute('opacity', t >= arm ? .95 : 0);
@@ -434,7 +449,7 @@ function construirMapa(box, { mini = false, aoClicarPino = null } = {}) {
     }
     enquadrar();
   }
-  return { svg, P, VB, aplicar, mirar, mirarCaixa, soltar, passoCamera, quadroFx, combate, mortosAte, quente: t => vitimas.some(o => t >= o.a && t <= o.b), marcha: () => frenteMarcha, zoom: () => cam.kAlvo,
+  return { svg, P, VB, aplicar, mirar, mirarCaixa, soltar, passoCamera, quadroFx, combate, mortosAte, quente: t => vitimas.some(o => t >= o.a && t <= o.b) || zonas.some(z => t >= z.a && t < z.b), marcha: () => frenteMarcha, zoom: () => cam.kAlvo,
     escFx: () => Math.min(1, quadroFx().w / BASE.w) };
 }
 
@@ -597,6 +612,7 @@ function palco(el, capInicial) {
         <span><i style="border:1px dashed #ef4444;border-radius:50%"></i>bombas e batalhas</span>
         <span><i style="background:#f87171;height:3px;box-shadow:0 0 6px #ef4444"></i>linha de frente</span>
         <span><i style="background:#7f1d1d;border:1px solid #ef4444;border-radius:50%;width:8px;height:8px"></i>mortos (tamanho = quantos)</span>
+        <span><i style="background:repeating-linear-gradient(90deg,#fb923c 0 2px,transparent 2px 5px);height:3px;box-shadow:0 0 6px #ef4444"></i>zona de combate</span>
         <span><i style="background:#cbd5e1;height:1px"></i>rodovias</span>
         <span><i style="background:#facc15;width:7px;height:7px"></i>usinas solares</span>
         <span><i style="background:#a3e635;width:9px;height:6px"></i>baterias</span>

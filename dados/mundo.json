@@ -2605,6 +2605,89 @@
     }
    },
    {
+    "data": "2037-03-11",
+    "titulo": "O Brasil atravessa em Piranhas",
+    "texto": "Cinco meses depois de perder Maceió, o Brasil tenta de novo, agora por cima: atravessa o São Francisco abaixo de Xingó, de Canindé para Piranhas, para tomar a usina e cortar o Sertão de Alagoas do resto da República.",
+    "tipo": "guerra",
+    "lon": -37.76,
+    "lat": -9.62,
+    "efeito": {
+     "tipo": "coluna",
+     "cor": "#22c55e",
+     "pontos": [
+      [
+       -37.8,
+       -9.8
+      ],
+      [
+       -37.79,
+       -9.66
+      ],
+      [
+       -37.76,
+       -9.62
+      ],
+      [
+       -37.83,
+       -9.5
+      ],
+      [
+       -37.9,
+       -9.44
+      ]
+     ],
+     "n": 8,
+     "batalha": true
+    }
+   },
+   {
+    "data": "2037-03-14",
+    "titulo": "O Batalhão Virgulino Ferreira",
+    "texto": "Quem segura é o Batalhão Virgulino Ferreira, o batalhão do Sertão: 1.200 sertanejos de Pernambuco e de Alagoas, vaqueiros, ex-policiais da volante, gente de Delmiro Gouveia, Água Branca, Santana do Ipanema, Floresta e Serra Talhada. Doze dias nas serras e grotas de Piranhas, à vista da Grota do Angico, onde Lampião morreu em 1938: de dia ninguém os vê, de noite ninguém dorme.",
+    "tipo": "batalha",
+    "lon": -37.76,
+    "lat": -9.62,
+    "efeito": {
+     "tipo": "batalha",
+     "raio": 0.12
+    }
+   },
+   {
+    "data": "2037-03-27",
+    "titulo": "De volta para Sergipe",
+    "texto": "O Batalhão Virgulino Ferreira empurra os brasileiros de volta para o outro lado do rio. Alagoas não cai uma segunda vez, e Xingó continua a dar luz à República.",
+    "tipo": "batalha",
+    "lon": -37.76,
+    "lat": -9.62,
+    "efeito": {
+     "tipo": "coluna",
+     "pontos": [
+      [
+       -37.99,
+       -9.39
+      ],
+      [
+       -37.83,
+       -9.5
+      ],
+      [
+       -37.76,
+       -9.62
+      ],
+      [
+       -37.79,
+       -9.66
+      ],
+      [
+       -37.8,
+       -9.78
+      ]
+     ],
+     "n": 7,
+     "batalha": true
+    }
+   },
+   {
     "data": "2037-05-10",
     "titulo": "Drones de Mossoró",
     "texto": "De Mossoró e de Caicó, o Brasil lança drones contra Patos e Sousa, onde ficam as oficinas e as primeiras centrais de baterias. Toda semana, de noite.",
@@ -2882,6 +2965,152 @@
      "para": [
       -35.21,
       -5.79
+     ]
+    }
+   },
+   {
+    "data": "2039-02-01",
+    "titulo": "A frente da Ibiapaba",
+    "texto": "O Brasil abre uma frente nova pelo Piauí. De Piripiri, Pedro II e Picos, a artilharia e os drones batem a Serra da Ibiapaba inteira, de Viçosa do Ceará a Crateús. A divisa do Ceará com o Piauí vira uma trincheira de 600 km, e fica assim até o armistício.",
+    "tipo": "guerra",
+    "lon": -40.95,
+    "lat": -4.6,
+    "efeito": {
+     "tipo": "foguetes",
+     "de": [
+      -41.78,
+      -4.27
+     ],
+     "para": [
+      [
+       -41.09,
+       -3.56
+      ],
+      [
+       -40.99,
+       -3.73
+      ],
+      [
+       -40.71,
+       -4.54
+      ],
+      [
+       -40.67,
+       -5.18
+      ],
+      [
+       -40.8,
+       -6.0
+      ]
+     ],
+     "n": 12,
+     "volta": [
+      [
+       -41.78,
+       -4.27
+      ],
+      [
+       -41.47,
+       -7.08
+      ],
+      [
+       -41.7,
+       -5.4
+      ]
+     ],
+     "batalha": true
+    }
+   },
+   {
+    "data": "2039-03-08",
+    "titulo": "A frente do rio",
+    "texto": "Da Bahia, o Brasil ataca a divisa com Pernambuco ao longo do São Francisco: Santa Maria da Boa Vista, Orocó, Cabrobó, Belém do São Francisco, Itacuruba. Os dois lados cavam trincheiras nas margens, e as ilhas do rio trocam de mão toda semana.",
+    "tipo": "guerra",
+    "lon": -39.5,
+    "lat": -8.7,
+    "efeito": {
+     "tipo": "foguetes",
+     "de": [
+      -39.9,
+      -9.2
+     ],
+     "para": [
+      [
+       -39.83,
+       -8.8
+      ],
+      [
+       -39.6,
+       -8.61
+      ],
+      [
+       -39.31,
+       -8.51
+      ],
+      [
+       -38.96,
+       -8.75
+      ],
+      [
+       -38.47,
+       -8.8
+      ]
+     ],
+     "n": 12,
+     "volta": [
+      [
+       -39.9,
+       -8.99
+      ],
+      [
+       -39.12,
+       -8.72
+      ],
+      [
+       -39.1,
+       -8.98
+      ]
+     ],
+     "batalha": true
+    }
+   },
+   {
+    "data": "2039-04-12",
+    "titulo": "Piranhas outra vez",
+    "texto": "O Brasil volta a Xingó, desta vez só com artilharia, da margem de Sergipe. O Batalhão Virgulino Ferreira volta às grotas e não sai mais delas até o fim da guerra.",
+    "tipo": "batalha",
+    "lon": -37.76,
+    "lat": -9.62,
+    "efeito": {
+     "tipo": "foguetes",
+     "de": [
+      -37.75,
+      -9.95
+     ],
+     "para": [
+      [
+       -37.76,
+       -9.62
+      ],
+      [
+       -37.83,
+       -9.5
+      ],
+      [
+       -37.79,
+       -9.57
+      ]
+     ],
+     "n": 8,
+     "volta": [
+      [
+       -37.79,
+       -9.66
+      ],
+      [
+       -37.7,
+       -9.8
+      ]
      ]
     }
    },
@@ -3225,6 +3454,15 @@
     "civis": 680
    },
    {
+    "nome": "Piranhas (Batalhão Virgulino Ferreira)",
+    "lon": -37.76,
+    "lat": -9.62,
+    "de": "2037-03-11",
+    "ate": "2037-03-27",
+    "militares": 980,
+    "civis": 170
+   },
+   {
     "nome": "Patos e Sousa (drones de Mossoró)",
     "lon": -37.6,
     "lat": -6.9,
@@ -3288,6 +3526,36 @@
     "civis": 600
    },
    {
+    "nome": "Divisa do Ceará com o Piauí",
+    "lon": -40.95,
+    "lat": -4.9,
+    "de": "2039-02-01",
+    "ate": "2040-11-17",
+    "militares": 3100,
+    "civis": 900,
+    "zona": true
+   },
+   {
+    "nome": "Divisa de Pernambuco com a Bahia",
+    "lon": -39.4,
+    "lat": -8.75,
+    "de": "2039-03-08",
+    "ate": "2040-11-17",
+    "militares": 2600,
+    "civis": 1100,
+    "zona": true
+   },
+   {
+    "nome": "Piranhas e Xingó (2039–40)",
+    "lon": -37.8,
+    "lat": -9.58,
+    "de": "2039-04-12",
+    "ate": "2040-11-17",
+    "militares": 700,
+    "civis": 150,
+    "zona": true
+   },
+   {
     "nome": "Mimoso do Oeste",
     "lon": -45.79,
     "lat": -12.09,
@@ -3295,6 +3563,54 @@
     "ate": "2040-10-18",
     "militares": 380,
     "civis": 90
+   }
+  ],
+  "zonas": [
+   {
+    "zona": "piranhas",
+    "nome": "Piranhas",
+    "rot": [
+     4,
+     18,
+     "start"
+    ],
+    "de": "2037-03-11",
+    "ate": "2037-03-27"
+   },
+   {
+    "zona": "ce_pi",
+    "nome": "Ceará–Piauí",
+    "rot": [
+     -12,
+     0,
+     "end",
+     0.2
+    ],
+    "de": "2039-02-01",
+    "ate": "2040-11-17"
+   },
+   {
+    "zona": "pe_ba",
+    "nome": "Pernambuco–Bahia",
+    "rot": [
+     0,
+     -10,
+     "middle",
+     0.3
+    ],
+    "de": "2039-03-08",
+    "ate": "2040-11-17"
+   },
+   {
+    "zona": "piranhas",
+    "nome": "Piranhas–Xingó",
+    "rot": [
+     4,
+     18,
+     "start"
+    ],
+    "de": "2039-04-12",
+    "ate": "2040-11-17"
    }
   ],
   "minas": [
@@ -4748,6 +5064,26 @@
      "pai": "pe-3div"
     },
     {
+     "id": "pe-bvf",
+     "nome": "Batalhão Virgulino Ferreira",
+     "ramo": "ExP",
+     "tipo": "batalhão",
+     "sede": "Piranhas",
+     "lon": -37.76,
+     "lat": -9.62,
+     "efetivo": 1200,
+     "brasao": {
+      "forma": "escudo",
+      "c1": "#facc15",
+      "c2": "#3a1d0d",
+      "simbolo": "chapeu",
+      "num": "VF",
+      "texto": "SERTÃO"
+     },
+     "nota": "O batalhão do Sertão, formado no fim de 2036 com sertanejos de Pernambuco e de Alagoas: vaqueiros, ex-policiais da volante, gente de Delmiro Gouveia, Água Branca, Santana do Ipanema, Floresta e Serra Talhada. Em março de 2037 segurou a travessia brasileira em Piranhas e empurrou o Brasil de volta para Sergipe; de 2039 ao armistício guardou a margem de Xingó.",
+     "pai": "pe-6div"
+    },
+    {
      "id": "pe-bda-art",
      "nome": "Brigada de Artilharia 'Leão do Norte'",
      "ramo": "ExP",
@@ -5194,6 +5530,15 @@
      "tipo": "exercito",
      "nota": "",
      "de": null,
+     "ate": null
+    },
+    {
+     "nome": "Piranhas (Batalhão Virgulino Ferreira)",
+     "lon": -37.76,
+     "lat": -9.62,
+     "tipo": "exercito",
+     "nota": "Nas grotas de frente para Sergipe, à vista do Angico.",
+     "de": "2036-11-15",
      "ate": null
     },
     {
@@ -6129,6 +6474,15 @@
      "lat": -2.9,
      "tipo": "exercito",
      "nota": "",
+     "de": null,
+     "ate": null
+    },
+    {
+     "nome": "Canindé de São Francisco (SE)",
+     "lon": -37.79,
+     "lat": -9.66,
+     "tipo": "exercito",
+     "nota": "De onde o Brasil atravessou para Piranhas em 2037.",
      "de": null,
      "ate": null
     },

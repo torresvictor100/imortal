@@ -34,6 +34,9 @@ function simbolo(nome, c) {
     case 'sol': { let d = ''; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; d += `M${50 + 15 * Math.cos(a)} ${48 + 15 * Math.sin(a)} L${50 + 24 * Math.cos(a)} ${48 + 24 * Math.sin(a)} `; }
       return `<circle cx="50" cy="48" r="11" ${f}/><path d="${d}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`; }
     case 'cacto': return `<path d="M50 74 V30 q0 -6 5 -6 q5 0 5 6 V74 M50 52 h-10 q-6 0 -6 -6 V38 q0 -4 4 -4 q4 0 4 4 v6 M60 46 h8 q5 0 5 -5 v-7 q0 -4 -4 -4 q-4 0 -4 4 v5 M38 74 h28" ${s}/>`;
+    case 'chapeu': { // chapéu de couro de cangaceiro: aba dobrada em meia-lua e a estrela na testa
+      const e = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 3.4 : 8; e.push(`${(50 + r * Math.cos(a)).toFixed(1)} ${(48 + r * Math.sin(a)).toFixed(1)}`); }
+      return `<path d="M22 54 Q50 70 78 54 Q72 44 66 46 Q62 24 50 24 Q38 24 34 46 Q28 44 22 54 Z" ${s}/><path d="M34 46 Q50 56 66 46" ${s}/><path d="M${e.join(' L')} Z" ${f}/>`; }
     case 'jangada': return `<path d="M28 64 h44 l-6 6 h-32 z" ${f}/><path d="M50 64 V26 L70 58 H50" ${s}/><path d="M26 74 q6 -4 12 0 t12 0 t12 0 t12 0" ${s} opacity=".7"/>`;
     case 'infantaria': return simbolo('punho', c);
     case 'engrenagem': { let d = ''; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; d += `M${50 + 15 * Math.cos(a)} ${48 + 15 * Math.sin(a)} L${50 + 22 * Math.cos(a)} ${48 + 22 * Math.sin(a)} `; }
